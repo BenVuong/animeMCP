@@ -7,8 +7,8 @@ jikan = Jikan()
 
 @mcp.tool()
 def searchAnime(queryTitle: str) -> str:
-    """Query search a title of an anime. Returns a list of anime that best fit the search term along with its respective ID
-        When displaying the search result to the user, just list the anime title and not its ID
+    """Query search a title of an anime. Returns a list of anime that best fit the search term along with its respective mal_id
+        When displaying the search result to the user, just list the anime title and not its mal_id
         Args:
             queryTitle: title of anime as search term
        """
@@ -23,19 +23,19 @@ def searchAnime(queryTitle: str) -> str:
         title = x["title"]
         if x["title_english"] != None:
             title = x["title_english"]
-        result += ("title: "+title+ " ("+ x["type"]+", "+str(year)+") ID: " + str(x["mal_id"]) + "\n" )
+        result += ("title: "+title+ " ("+ x["type"]+", "+str(year)+") mal_id: " + str(x["mal_id"]) + "\n" )
     return(result)
     
 @mcp.tool()
-def getAnimeInfo(id: int) -> str:
-    """Search more info about an anime by using it's respective id. 
+def getAnimeInfo(mal_id: int) -> str:
+    """Search more info about an anime by using it's respective mal_id. 
         To get the anime's respective id use searchAnime tool.
         This tool will return the anime's title, type, number of episodes, its score, when it premired, and synopsis
         Args:
-            id: the anime's respective id
+            mal_id: the anime's respective mal_id
     """
     info = "getAnimeInfo Tool used sucessfully and has returned the given information: \n"
-    anime = jikan.anime(id=id)
+    anime = jikan.anime(id=mal_id)
     anime = anime["data"]
     if anime["title_english"] != None:
         info+= ("Title: " + anime["title_english"]+"\n")
